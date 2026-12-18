@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="color-scheme" content="only light">
+<style>:root,html,body{color-scheme:only light}</style>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#e6dcd2" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Shubhraneel &amp; Shreeparna &mdash; Wedding Invitation</title>
+
+  <!-- The date stays out of every meta line — it is the scratch card's
+       payoff, and a share preview must not give it away. -->
+  <meta name="description" content="Shubhraneel &amp; Shreeparna invite you to celebrate their wedding in West Bengal." />
+
+  <!-- og:image is absolute for WhatsApp / iMessage / social scrapers -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Shubhraneel &amp; Shreeparna" />
+  <meta property="og:url" content="https://vatsal-happy.thecreativeaffair.co.in" />
+  <meta property="og:title" content="Shubhraneel &amp; Shreeparna — Wedding Invitation" />
+  <meta property="og:description" content="Shubhraneel &amp; Shreeparna invite you to celebrate their wedding in West Bengal." />
+  <meta property="og:image" content="https://vatsal-happy.thecreativeaffair.co.in/assets/og_share.jpg" />
+  <meta property="og:image:secure_url" content="https://vatsal-happy.thecreativeaffair.co.in/assets/og_share.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1080" />
+  <meta property="og:image:height" content="1920" />
+  <meta property="og:image:alt" content="Shubhraneel and Shreeparna — wedding invitation" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Shubhraneel &amp; Shreeparna — Wedding Invitation" />
+  <meta name="twitter:description" content="West Bengal" />
+  <meta name="twitter:image" content="https://vatsal-happy.thecreativeaffair.co.in/assets/og_share.jpg" />
+
+  <!-- Fonts:
+       Anastasia Script   = the couple's two names ONLY (self-hosted, the
+                            subset from prerna-weds-krishna) — big
+                            flourished capitals, a signature hand
+       Great Vibes        = "Save the date"
+       Bodoni Moda        = the struck date on the scratch card
+       Cinzel             = display caps (eyebrows, the CTA)
+       Cormorant Garamond = body, lineage, the request lines -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <link rel="preload" as="image" href="assets/intro/intro.webp?v=3" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/hero/hero_bg.webp?v=2" />
+
+  <link rel="preload" as="font" type="font/woff2" href="assets/font/anastasia_script.woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=40" />
+</head>
+<body>
+
+<div id="device-frame">
+
+  <!-- ============================================================
+       Section 1: Intro  (tap-to-open envelope)
+       intro.mp4 is an ivory envelope with a pearl-trimmed flap and the
+       red YV wax seal; the tap lifts the flap. The film is silent. When it ends a blush veil
+       comes up over it and hands to the hero.
+       ============================================================ -->
+  <div class="intro-screen" id="introScreen" role="button" tabindex="0" aria-label="Wedding invitation — tap to open">
+    <video
+      id="introVideo"
+      class="intro-video"
+      poster="assets/intro/intro.webp?v=3"
+      muted
+      playsinline
+      webkit-playsinline
+      disableremoteplayback
+      disablepictureinpicture
+      preload="auto"
+      aria-hidden="true"
+    ></video>
+
+    <button id="beginButton" class="begin-button" type="button" tabindex="0">
+      <span class="begin-main">Tap to open</span>
+    </button>
+  </div>
+  <div class="blush-veil" id="blushVeil" aria-hidden="true"></div>
+
+
+  <!-- ============================================================
+       Section 2: Hero  (the garden courtyard)
+       hero_bg.mp4 is a pergola garden under a pastel sky: a held camera
+       with the leaves, fountain and peacocks moving. It LOOPS — the file
+       has its last second cross-faded onto its first, baked in, so the
+       wrap is an ordinary frame step (the supplied cut snapped the leaves
+       back every 6.5s).
+       The jasmine boughs (hanging_left / hanging_right) are drawn on the
+       same 941x1672 canvas as each other and hang from the top edge,
+       swaying on their own clocks. The names stand in the open sky
+       between them.
+       ============================================================ -->
+  <section class="hero-screen" id="hero" aria-label="Shubhraneel and Shreeparna">
+    <div class="hero-film" aria-hidden="true">
+      <video
+        class="hero-bg"
+        id="heroBg"
+        src="assets/hero/hero_bg.mp4?v=2"
+        poster="assets/hero/hero_bg.webp?v=2"
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        preload="auto"
+        disablepictureinpicture
+        disableremoteplayback
+      ></video>
+    </div>
+
+    <img class="hero-bough hero-bough--left" src="assets/hero/hanging_left.webp" alt="" aria-hidden="true" draggable="false" />
+    <img class="hero-bough hero-bough--right" src="assets/hero/hanging_right.webp" alt="" aria-hidden="true" draggable="false" />
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">The wedding of</p>
+      <h1 class="hero-names">
+        <span class="hn-line hn-line--groom">Shubhraneel</span>
+        <span class="hn-amp" aria-hidden="true">&amp;</span>
+        <span class="hn-line hn-line--bride">Shreeparna</span>
+      </h1>
+      <p class="hero-place">West Bengal</p>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true">
+      <span class="scroll-cue-label">Scroll</span>
+      <span class="scroll-arrows"><i></i><i></i><i></i></span>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       Section 3: Scratch the date
+       Every layer here is drawn on the same 941x1672 canvas, so the
+       stage is that aspect and the frame, the foil and the heading are
+       placed in its percentages. The oval aperture was measured off
+       scratch_frame.webp (cream flood-fill): 9.67% / 40.49% / 81.08% /
+       19.56%, held 4px inside so the foil never laps the gold rim.
+       ============================================================ -->
+  <section class="scratch-section" id="scratchSection" aria-label="Scratch to reveal the wedding date">
+    <div class="scratch-bg" aria-hidden="true"></div>
+    <canvas class="petal-canvas" id="petalCanvas" aria-hidden="true"></canvas>
+
+    <div class="scratch-stage" id="scratchStage">
+      <header class="scratch-heading">
+        <p class="sh-eyebrow">Save the date</p>
+        <div class="sh-ornament" aria-hidden="true">
+          <span class="sh-rule"></span><span class="sh-diamond"></span><span class="sh-rule"></span>
+        </div>
+      </header>
+
+      <img class="scratch-frame-img" src="assets/scratch/scratch_frame.webp" alt="" aria-hidden="true" draggable="false" />
+
+      <div class="scratch-aperture" id="scratchAperture">
+        <div class="scratch-reveal" id="scratchReveal" aria-live="polite">
+          <p class="sd-weekday" aria-hidden="true">Monday</p>
+          <p class="sd-date" aria-hidden="true">18<sup>th</sup> January</p>
+          <p class="sd-year" aria-hidden="true">2027</p>
+          <span class="sd-sr">Monday, 18th January 2027</span>
+        </div>
+
+        <canvas class="scratch-canvas" id="scratchCanvas" aria-label="Scratch here to reveal the wedding date"></canvas>
+        <canvas class="sand-canvas" id="sandCanvas" aria-hidden="true"></canvas>
+        <div class="scratch-glint" aria-hidden="true"></div>
+        <p class="scratch-hint" id="scratchHint" aria-hidden="true">Gently scratch here</p>
+        <div class="scratch-glow" id="scratchGlow" aria-hidden="true"></div>
+      </div>
+
+      <!-- the instruction waits below the frame, where the plate will
+           arrive: one slot, the cue fading as the plate pops into it -->
+      <div class="scratch-after">
+        <p class="sh-cta">Scratch to reveal the date</p>
+        <button class="date-cta" id="dateCta" type="button" aria-label="Open the invitation">
+          <span class="dc-plate" aria-hidden="true"></span>
+          <span class="dc-inner">
+            <span class="dc-ornament" aria-hidden="true"></span>
+            <span class="dc-label">Open the Invitation</span>
+            <span class="dc-ornament" aria-hidden="true"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       Section 4: The invitation
+       Wording, order and lineage are the family's own printed card
+       (additional/ WhatsApp 2.29.06 PM (2)), headed by Lord Ganesha as
+       that card is.
+       Text is sized in cqi off the card's own width, so the whole leaf
+       scales as one piece and the lines never re-break between phones.
+       ============================================================ -->
+  <section class="invite-screen" id="invite" aria-label="Wedding invitation">
+    <div class="inv-card">
+      <img class="inv-card__paper" src="assets/invite/invite_card.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" />
+
+      <div class="invite-content">
+        <img class="inv-mark" src="assets/invite/lord_Ganesha.webp" alt="Lord Ganesha" width="1254" height="1254" />
+
+        <p class="inv-sacred">||&nbsp;Om Shree Ganeshaya Namaha&nbsp;||</p>
+        <p class="inv-sacred">||&nbsp;Aai Shree Khodiyar&nbsp;||</p>
+
+        <p class="inv-blessing">Subhas Singha &amp;<br>Rupali Singha</p>
+
+        <p class="inv-request" data-split="words">We cordially request your gracious presence on<br>the wedding celebration of</p>
+
+        <h2 class="inv-name inv-name--groom">Shubhraneel</h2>
+        <p class="inv-parents inv-parents--groom">(S/o Subhas Singha &amp;<br>Rupali Singha)</p>
+
+        <p class="inv-amp" aria-hidden="true">&amp;</p>
+
+        <h2 class="inv-name inv-name--bride">Shreeparna</h2>
+        <p class="inv-parents inv-parents--bride">(D/o Snehasish Hazra &amp;<br>Aparajita Hazra)</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       Section 5: The celebrations
+       Wording, dates and venues are the family's printed event cards
+       (additional/ WhatsApp 2.29.06 PM (3), 2.37.54 PM (1), 2.38.17 PM (3)).
+       The Choorha is struck out on the card, so it is not listed.
+
+       One full-screen card per event: a looping film (each file has its
+       last second cross-faded onto its first, baked in, so `loop` wraps
+       on an ordinary frame step), the name in the sky, and the venue on a
+       deep fade in the film's own palette, which the next card starts
+       from.
+       ============================================================ -->
+  <section class="events" id="events" aria-label="The celebrations">
+
+    <article class="ev-card ev-card--open" id="ev-mehndi" style="--ev-from: 251, 222, 208;" aria-label="Mehendi Ceremony">
+      <div class="ev-film" aria-hidden="true">
+        <video class="ev-bg" data-src="assets/event/mehendi_ceremony.mp4?v=1" poster="assets/event/mehendi_ceremony.webp?v=1" muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
+      </div>
+      <div class="ev-shade" aria-hidden="true"></div>
+      <div class="ev-top">
+        <h3 class="ev-name"><span class="ev-kicker">Mehendi Utsav</span>Mehendi Ceremony</h3>
+        <p class="ev-date" data-split="chars">Saturday, 16<sup>th</sup> January 2027</p>
+      </div>
+      <div class="ev-foot">
+        <span class="ev-foot-rule" aria-hidden="true"></span>
+        <p class="ev-venue">Ragini Lodge</p>
+        <p class="ev-addr">Arabinda Nagar, Bankura, West Bengal</p>
+        <a class="ev-map" href="https://www.google.com/maps/search/?api=1&amp;query=Ragini+Marriage+Hall%2C+Bharat+Saini+Road%2C+Arabinda+Nagar%2C+Bankura%2C+West+Bengal+722101" target="_blank" rel="noopener">View Venue</a>
+      </div>
+    </article>
+
+    <article class="ev-card ev-card--open ev-card--night" id="ev-bachelor" style="--ev-from: 34, 72, 48;" aria-label="Bachelor's Party">
+      <div class="ev-film" aria-hidden="true">
+        <video class="ev-bg" data-src="assets/event/bachelors_party.mp4?v=1" poster="assets/event/bachelors_party.webp?v=1" muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
+      </div>
+      <div class="ev-shade" aria-hidden="true"></div>
+      <div class="ev-top">
+        <h3 class="ev-name">Bachelor's<br>Party</h3>
+        <p class="ev-date" data-split="chars">Sunday, 17<sup>th</sup> January 2027</p>
+      </div>
+      <div class="ev-foot">
+        <span class="ev-foot-rule" aria-hidden="true"></span>
+        <p class="ev-venue">Ragini Lodge</p>
+        <p class="ev-addr">Arabinda Nagar, Bankura, West Bengal</p>
+        <a class="ev-map" href="https://www.google.com/maps/search/?api=1&amp;query=Ragini+Marriage+Hall%2C+Bharat+Saini+Road%2C+Arabinda+Nagar%2C+Bankura%2C+West+Bengal+722101" target="_blank" rel="noopener">View Venue</a>
+      </div>
+    </article>
+
+    <article class="ev-card ev-card--open" id="ev-mehendi" style="--ev-from: 16, 9, 29;" aria-label="Haldi Ceremony">
+      <div class="ev-film" aria-hidden="true">
+        <video class="ev-bg" data-src="assets/event/mehendi.mp4?v=2" poster="assets/event/mehendi.webp?v=2" muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
+      </div>
+      <div class="ev-shade" aria-hidden="true"></div>
+      <div class="ev-top">
+        <h3 class="ev-name"><span class="ev-kicker">Haldi Utsav</span>Haldi Ceremony</h3>
+        <p class="ev-date" data-split="chars">Monday, 18<sup>th</sup> January 2027</p>
+      </div>
+      <div class="ev-foot">
+        <span class="ev-foot-rule" aria-hidden="true"></span>
+        <p class="ev-venue">Ragini Lodge</p>
+        <p class="ev-addr">Arabinda Nagar, Bankura, West Bengal</p>
+        <a class="ev-map" href="https://www.google.com/maps/search/?api=1&amp;query=Ragini+Marriage+Hall%2C+Bharat+Saini+Road%2C+Arabinda+Nagar%2C+Bankura%2C+West+Bengal+722101" target="_blank" rel="noopener">View Venue</a>
+      </div>
+    </article>
+
+    <article class="ev-card ev-card--night" id="ev-wedding" style="--ev-from: 240, 190, 96;" aria-label="Wedding">
+      <div class="ev-film" aria-hidden="true">
+        <video class="ev-bg" data-src="assets/event/wedding.mp4?v=2" poster="assets/event/wedding.webp?v=2" muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
+      </div>
+      <div class="ev-shade" aria-hidden="true"></div>
+      <div class="ev-top">
+        <h3 class="ev-name">Wedding</h3>
+        <p class="ev-date" data-split="chars">Monday, 18<sup>th</sup> January 2027</p>
+      </div>
+      <div class="ev-foot">
+        <p class="ev-time-note">Followed by dinner</p>
+        <span class="ev-foot-rule" aria-hidden="true"></span>
+        <p class="ev-venue">Ragini Lodge</p>
+        <p class="ev-addr">Arabinda Nagar, Bankura, West Bengal</p>
+        <a class="ev-map" href="https://www.google.com/maps/search/?api=1&amp;query=Ragini+Marriage+Hall%2C+Bharat+Saini+Road%2C+Arabinda+Nagar%2C+Bankura%2C+West+Bengal+722101" target="_blank" rel="noopener">View Venue</a>
+      </div>
+    </article>
+
+    <article class="ev-card ev-card--open ev-card--night" id="ev-reception" style="--ev-from: 13, 20, 45;" aria-label="Reception">
+      <div class="ev-film" aria-hidden="true">
+        <video class="ev-bg" data-src="assets/event/reception.mp4?v=1" poster="assets/event/reception.webp?v=1" muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
+      </div>
+      <div class="ev-shade" aria-hidden="true"></div>
+      <div class="ev-top">
+        <h3 class="ev-name">Reception</h3>
+        <p class="ev-date" data-split="chars">Wednesday, 20<sup>th</sup> January 2027</p>
+      </div>
+      <div class="ev-foot">
+        <span class="ev-foot-rule" aria-hidden="true"></span>
+        <p class="ev-venue">Bengal Taj Hotel</p>
+        <p class="ev-addr">Subhankar Pally, Bankura, West Bengal</p>
+        <a class="ev-map" href="https://share.google/XDzsX3WVKre8aLz7K" target="_blank" rel="noopener">View Venue</a>
+      </div>
+    </article>
+
+  </section>
+
+
+  <!-- ============================================================
+       Section 6: The countdown
+       bg_maps.mp4 is NOT a loop: a crystal lamp lights and the paper
+       warms over ~4s, then it holds. It plays once when the guest
+       arrives and rests on its last frame (bg_maps_end.webp is that
+       frame, for reduced motion). The garland's four pendants were
+       measured off countdown_element.webp (cream interiors, % of the
+       2120x742 art) — each number sits in its own pendant.
+       The clock counts to the baraat, 22 Nov 2026 7:30 PM IST. Only the
+       heading, the clock and the calendar button (client's brief).
+       ============================================================ -->
+  <section class="cd-screen" id="countdown" aria-label="Countdown to the wedding">
+    <div class="cd-film" aria-hidden="true">
+      <video class="cd-bg" id="cdFilm" data-src="assets/maps_and_countdown/bg_maps.mp4" poster="assets/maps_and_countdown/bg_maps.webp" muted playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
+    </div>
+
+    <div class="cd-content">
+      <div class="cd-main">
+      <h2 class="cd-head">Countdown to Forever</h2>
+
+      <div class="cd-garland" id="countdownClock" role="timer" aria-live="off">
+        <img class="cd-garland__art" src="assets/maps_and_countdown/countdown_garland.webp" alt="" aria-hidden="true" width="1200" height="420" draggable="false" />
+        <!-- the doves are cut out of the garland onto their own full-size
+             layers, so each can bob on its beak, which holds the ribbon -->
+        <img class="cd-dove cd-dove--l" src="assets/maps_and_countdown/countdown_dove_l.webp" alt="" aria-hidden="true" width="1200" height="420" draggable="false" />
+        <img class="cd-dove cd-dove--r" src="assets/maps_and_countdown/countdown_dove_r.webp" alt="" aria-hidden="true" width="1200" height="420" draggable="false" />
+        <div class="cd-cell cd-cell--1"><span class="cd-num" data-unit="d">00</span><span class="cd-lbl">Days</span></div>
+        <div class="cd-cell cd-cell--2"><span class="cd-num" data-unit="h">00</span><span class="cd-lbl">Hours</span></div>
+        <div class="cd-cell cd-cell--3"><span class="cd-num" data-unit="m">00</span><span class="cd-lbl">Minutes</span></div>
+        <div class="cd-cell cd-cell--4"><span class="cd-num" data-unit="s">00</span><span class="cd-lbl">Seconds</span></div>
+      </div>
+      <p class="cd-done" id="countdownDone" hidden>The celebrations have begun</p>
+
+      <!-- Google Calendar template link: the wedding, 3 PM IST
+           (09:30 UTC) -->
+      <a class="cd-cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Shubhraneel%20%26%20Shreeparna%20%E2%80%94%20Wedding&amp;dates=20270118T093000Z%2F20270118T183000Z&amp;ctz=Asia%2FKolkata&amp;details=Wedding%20celebrations%20of%20Shubhraneel%20%26%20Shreeparna%20at%20Ragini%20Lodge%2C%20Arabinda%20Nagar%2C%20Bankura%2C%20West%20Bengal.&amp;location=Ragini%20Lodge%2C%20Arabinda%20Nagar%2C%20Bankura%2C%20West%20Bengal" target="_blank" rel="noopener">
+        <span class="cd-cal__label">Add to Google Calendar</span>
+      </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Section 7: Best Wishes for Shubhraneel & Shreeparna
+       Living Wishes Wall & 3D Interactive Carousel Deck
+       Connected to Google Sheets & Edge Cache via /api/wishes
+       ============================================================ -->
+  <section class="wishes-screen" id="wishes" aria-label="Wishes and Blessings for Shubhraneel and Shreeparna">
+    <div class="wishes-inner">
+      <div class="wishes-header">
+        <span class="wishes-eyebrow">WORDS OF LOVE &amp; BLESSINGS</span>
+        <h2 class="wishes-title">Wishes for Shubhraneel &amp; Shreeparna</h2>
+        <p class="wishes-subtitle">Leave your warmest blessings for the couple. Your words of love will shine for all guests and stay forever in our memory book.</p>
+      </div>
+
+      <!-- The Wish Submission Form -->
+      <div class="wish-form-wrapper">
+        <form class="wish-form" id="wishForm" novalidate>
+          <!-- Anti-bot honeypot -->
+          <div class="wish-honeypot" aria-hidden="true">
+            <input type="text" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="wish-field">
+            <label class="wish-label" for="wishName">YOUR NAME</label>
+            <input class="wish-input" id="wishName" type="text" placeholder="e.g. Rajesh &amp; Sunita Shah" required maxlength="60" autocomplete="name" />
+          </div>
+
+          <div class="wish-field">
+            <label class="wish-label" for="wishMessage">YOUR BLESSING</label>
+            <textarea class="wish-textarea" id="wishMessage" rows="3" placeholder="Write your heartfelt blessing and love for the couple..." required maxlength="250"></textarea>
+            <div class="wish-field-footer">
+              <span class="wish-note">Visible to all guests ✦ Saved for the couple</span>
+              <span class="wish-char-count" id="wishCharCount">0 / 250</span>
+            </div>
+          </div>
+
+          <button class="wish-submit-btn" id="wishSubmitBtn" type="submit">
+            <span class="wish-submit-text">Send Blessing ✦</span>
+          </button>
+          <p class="wish-status" id="wishStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <!-- 3D Interactive Carousel Deck of Wishes -->
+      <div class="wish-carousel-container" id="wishCarouselContainer">
+        <div class="wish-deck" id="wishDeck" tabindex="0" aria-label="Guest wishes carousel. Swipe or use arrow keys to navigate.">
+          <!-- Cards rendered by JavaScript -->
+        </div>
+
+        <nav class="wish-nav" id="wishNav" aria-label="Wishes navigation">
+          <button class="wish-nav-btn wish-nav-prev" id="wishPrevBtn" type="button" aria-label="Previous wish">‹</button>
+          <span class="wish-pagination" id="wishPagination" role="status" aria-live="polite">01 / 01</span>
+          <button class="wish-nav-btn wish-nav-next" id="wishNextBtn" type="button" aria-label="Next wish">›</button>
+        </nav>
+        <p class="wish-deck-status" id="wishDeckStatus"></p>
+      </div>
+
+      <!-- the sign-off: the couple, and the day -->
+      <div class="cp-sign">
+        <p class="cp-couple" aria-label="Shubhraneel and Shreeparna"><span class="cp-couple__n cp-couple__n--groom">Shubhraneel</span><span class="cp-couple__amp" aria-hidden="true">&amp;</span><span class="cp-couple__n cp-couple__n--bride">Shreeparna</span></p>
+        <p class="cp-sign-date"><span class="cp-sign-rule" aria-hidden="true"></span><span>18<sup>th</sup> January 2027</span><span class="cp-sign-rule" aria-hidden="true"></span></p>
+        <!-- the couple's monogram -->
+        <img class="cp-mark" src="assets/intro/yv_monogram_gold.webp" alt="" aria-hidden="true" width="800" height="553" loading="lazy" decoding="async" draggable="false" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Music + the way around
+       The gramophone plays/pauses music.mp3; the compass opens a menu of
+       the sections. Both arrive with the hero (they sit under the intro
+       until then) and are pinned to the 480px column on desktop.
+       No autoplay and no crossorigin on the <audio> (R2 has no CORS):
+       the envelope's tap starts it — see startMusic() in script.js.
+       ============================================================ -->
+  <audio id="bgMusic" src="assets/music/music.mp3?v=2" loop preload="auto" aria-hidden="true"></audio>
+
+  <div class="site-controls" id="siteControls">
+    <button class="ctl-btn ctl-music" id="musicBtn" type="button" aria-label="Pause music" aria-pressed="true">
+      <img src="assets/music/music_icon_web.webp" alt="" width="189" height="200" draggable="false" />
+      <span class="ctl-notes" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <button class="ctl-btn ctl-nav" id="navBtn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="navMenu">
+      <img src="assets/music/navigation_button_web.webp" alt="" width="240" height="240" draggable="false" />
+    </button>
+  </div>
+
+  <nav class="nav-menu" id="navMenu" aria-label="Sections" aria-hidden="true">
+    <div class="nav-scrim" data-nav-close></div>
+    <div class="nav-sheet">
+      <button class="nav-close" type="button" aria-label="Close the menu" data-nav-close><i></i><i></i></button>
+      <p class="nav-eyebrow">Shubhraneel &amp; Shreeparna</p>
+      <ul class="nav-list">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#scratchSection">Save the Date</a></li>
+        <li class="nav-locked"><a href="#invite">The Invitation</a></li>
+      </ul>
+      <p class="nav-head nav-locked">The Celebrations</p>
+      <ul class="nav-list nav-list--events nav-locked">
+        <li><a href="#ev-mehndi"><span class="nav-day">16<sup>th</sup></span><span class="nav-ev">Mehendi Ceremony</span></a></li>
+        <li><a href="#ev-bachelor"><span class="nav-day">17<sup>th</sup></span><span class="nav-ev">Bachelor's Party</span></a></li>
+        <li><a href="#ev-mehendi"><span class="nav-day">18<sup>th</sup></span><span class="nav-ev">Haldi Ceremony</span></a></li>
+        <li><a href="#ev-wedding"><span class="nav-day">18<sup>th</sup></span><span class="nav-ev">Wedding</span></a></li>
+        <li><a href="#ev-reception"><span class="nav-day">20<sup>th</sup></span><span class="nav-ev">Reception</span></a></li>
+      </ul>
+      <ul class="nav-list nav-list--close nav-locked">
+        <li><a href="#countdown">The Countdown</a></li>
+        <li><a href="#wishes">Best Wishes</a></li>
+      </ul>
+      <p class="nav-sealed-note">Scratch the date to open the rest</p>
+    </div>
+  </nav>
+
+</div><!-- /device-frame -->
+
+<script src="script.js?v=30" defer></script>
+</body>
+</html>
