@@ -42,12 +42,11 @@
        Cormorant Garamond = body, lineage, the request lines -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Great+Vibes&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet" />
 
   <link rel="preload" as="image" href="assets/intro/intro.webp?v=3" fetchpriority="high" />
   <link rel="preload" as="image" href="assets/hero/hero_bg.webp?v=2" />
 
-  <link rel="preload" as="font" type="font/woff2" href="assets/font/anastasia_script.woff2" crossorigin />
   <link rel="stylesheet" href="style.css?v=40" />
 </head>
 <body>
@@ -150,27 +149,56 @@
         </div>
       </header>
 
-      <img class="scratch-frame-img" src="assets/scratch/scratch_frame.webp" alt="" aria-hidden="true" draggable="false" />
+      <div class="scratch-cards">
+        <div class="scratch-card-block">
+          <p class="sc-label">Wedding</p>
+          <div class="scratch-oval">
+            <img class="scratch-frame-img" src="assets/scratch/scratch_frame_oval.webp" alt="" aria-hidden="true" draggable="false" />
 
-      <div class="scratch-aperture" id="scratchAperture">
-        <div class="scratch-reveal" id="scratchReveal" aria-live="polite">
-          <p class="sd-weekday" aria-hidden="true">Monday</p>
-          <p class="sd-date" aria-hidden="true">18<sup>th</sup> January</p>
-          <p class="sd-year" aria-hidden="true">2027</p>
-          <span class="sd-sr">Monday, 18th January 2027</span>
+            <div class="scratch-aperture" id="scratchAperture">
+              <div class="scratch-reveal" id="scratchReveal" aria-live="polite">
+                <p class="sd-weekday" aria-hidden="true">Monday</p>
+                <p class="sd-date" aria-hidden="true">18<sup>th</sup> January</p>
+                <p class="sd-year" aria-hidden="true">2027</p>
+                <span class="sd-sr">Wedding: Monday, 18th January 2027</span>
+              </div>
+
+              <canvas class="scratch-canvas" id="scratchCanvas" aria-label="Scratch here to reveal the wedding date"></canvas>
+              <canvas class="sand-canvas" id="sandCanvas" aria-hidden="true"></canvas>
+              <div class="scratch-glint" aria-hidden="true"></div>
+              <p class="scratch-hint" id="scratchHint" aria-hidden="true">Gently scratch here</p>
+              <div class="scratch-glow" id="scratchGlow" aria-hidden="true"></div>
+            </div>
+          </div>
         </div>
 
-        <canvas class="scratch-canvas" id="scratchCanvas" aria-label="Scratch here to reveal the wedding date"></canvas>
-        <canvas class="sand-canvas" id="sandCanvas" aria-hidden="true"></canvas>
-        <div class="scratch-glint" aria-hidden="true"></div>
-        <p class="scratch-hint" id="scratchHint" aria-hidden="true">Gently scratch here</p>
-        <div class="scratch-glow" id="scratchGlow" aria-hidden="true"></div>
+        <div class="scratch-card-block">
+          <p class="sc-label">Reception</p>
+          <div class="scratch-oval">
+            <img class="scratch-frame-img" src="assets/scratch/scratch_frame_oval.webp" alt="" aria-hidden="true" draggable="false" />
+
+            <div class="scratch-aperture" id="scratchApertureReception">
+              <div class="scratch-reveal" id="scratchRevealReception" aria-live="polite">
+                <p class="sd-weekday" aria-hidden="true">Wednesday</p>
+                <p class="sd-date" aria-hidden="true">20<sup>th</sup> January</p>
+                <p class="sd-year" aria-hidden="true">2027</p>
+                <span class="sd-sr">Reception: Wednesday, 20th January 2027</span>
+              </div>
+
+              <canvas class="scratch-canvas" id="scratchCanvasReception" aria-label="Scratch here to reveal the reception date"></canvas>
+              <canvas class="sand-canvas" aria-hidden="true"></canvas>
+              <div class="scratch-glint" aria-hidden="true"></div>
+              <p class="scratch-hint" aria-hidden="true">Gently scratch here</p>
+              <div class="scratch-glow" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- the instruction waits below the frame, where the plate will
            arrive: one slot, the cue fading as the plate pops into it -->
       <div class="scratch-after">
-        <p class="sh-cta">Scratch to reveal the date</p>
+        <p class="sh-cta">Scratch to reveal the dates</p>
         <button class="date-cta" id="dateCta" type="button" aria-label="Open the invitation">
           <span class="dc-plate" aria-hidden="true"></span>
           <span class="dc-inner">
@@ -200,7 +228,7 @@
         <img class="inv-mark" src="assets/invite/lord_Ganesha.webp" alt="Lord Ganesha" width="1254" height="1254" />
 
         <p class="inv-sacred">||&nbsp;Om Shree Ganeshaya Namaha&nbsp;||</p>
-        <p class="inv-sacred">||&nbsp;Aai Shree Khodiyar&nbsp;||</p>
+        <p class="inv-sacred inv-sacred--bn" lang="bn">||&nbsp;শ্রী শ্রী প্রজাপতয়ে নমঃ&nbsp;||</p>
 
         <p class="inv-blessing">Subhas Singha &amp;<br>Rupali Singha</p>
 
@@ -212,7 +240,7 @@
         <p class="inv-amp" aria-hidden="true">&amp;</p>
 
         <h2 class="inv-name inv-name--bride">Shreeparna</h2>
-        <p class="inv-parents inv-parents--bride">(D/o Snehasish Hazra &amp;<br>Aparajita Hazra)</p>
+        <p class="inv-parents inv-parents--bride">(D/o Late Snehasish Hazra &amp;<br>Aparajita Hazra)</p>
       </div>
     </div>
   </section>
@@ -232,24 +260,7 @@
        ============================================================ -->
   <section class="events" id="events" aria-label="The celebrations">
 
-    <article class="ev-card ev-card--open" id="ev-mehndi" style="--ev-from: 251, 222, 208;" aria-label="Mehendi Ceremony">
-      <div class="ev-film" aria-hidden="true">
-        <video class="ev-bg" data-src="assets/event/mehendi_ceremony.mp4?v=1" poster="assets/event/mehendi_ceremony.webp?v=1" muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
-      </div>
-      <div class="ev-shade" aria-hidden="true"></div>
-      <div class="ev-top">
-        <h3 class="ev-name"><span class="ev-kicker">Mehendi Utsav</span>Mehendi Ceremony</h3>
-        <p class="ev-date" data-split="chars">Saturday, 16<sup>th</sup> January 2027</p>
-      </div>
-      <div class="ev-foot">
-        <span class="ev-foot-rule" aria-hidden="true"></span>
-        <p class="ev-venue">Ragini Lodge</p>
-        <p class="ev-addr">Arabinda Nagar, Bankura, West Bengal</p>
-        <a class="ev-map" href="https://www.google.com/maps/search/?api=1&amp;query=Ragini+Marriage+Hall%2C+Bharat+Saini+Road%2C+Arabinda+Nagar%2C+Bankura%2C+West+Bengal+722101" target="_blank" rel="noopener">View Venue</a>
-      </div>
-    </article>
-
-    <article class="ev-card ev-card--open ev-card--night" id="ev-bachelor" style="--ev-from: 34, 72, 48;" aria-label="Bachelor's Party">
+    <article class="ev-card ev-card--open ev-card--night" id="ev-bachelor" style="--ev-from: 251, 222, 208;" aria-label="Bachelor's Party">
       <div class="ev-film" aria-hidden="true">
         <video class="ev-bg" data-src="assets/event/bachelors_party.mp4?v=1" poster="assets/event/bachelors_party.webp?v=1" muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
       </div>
@@ -260,9 +271,8 @@
       </div>
       <div class="ev-foot">
         <span class="ev-foot-rule" aria-hidden="true"></span>
-        <p class="ev-venue">Ragini Lodge</p>
-        <p class="ev-addr">Arabinda Nagar, Bankura, West Bengal</p>
-        <a class="ev-map" href="https://www.google.com/maps/search/?api=1&amp;query=Ragini+Marriage+Hall%2C+Bharat+Saini+Road%2C+Arabinda+Nagar%2C+Bankura%2C+West+Bengal+722101" target="_blank" rel="noopener">View Venue</a>
+        <p class="ev-addr ev-dress-label">Dress Code</p>
+        <p class="ev-venue">Black</p>
       </div>
     </article>
 
@@ -277,9 +287,8 @@
       </div>
       <div class="ev-foot">
         <span class="ev-foot-rule" aria-hidden="true"></span>
-        <p class="ev-venue">Ragini Lodge</p>
-        <p class="ev-addr">Arabinda Nagar, Bankura, West Bengal</p>
-        <a class="ev-map" href="https://www.google.com/maps/search/?api=1&amp;query=Ragini+Marriage+Hall%2C+Bharat+Saini+Road%2C+Arabinda+Nagar%2C+Bankura%2C+West+Bengal+722101" target="_blank" rel="noopener">View Venue</a>
+        <p class="ev-venue">Singha Bari</p>
+        <p class="ev-addr">Pratapbagan</p>
       </div>
     </article>
 
@@ -313,7 +322,6 @@
       <div class="ev-foot">
         <span class="ev-foot-rule" aria-hidden="true"></span>
         <p class="ev-venue">Bengal Taj Hotel</p>
-        <p class="ev-addr">Subhankar Pally, Bankura, West Bengal</p>
         <a class="ev-map" href="https://share.google/XDzsX3WVKre8aLz7K" target="_blank" rel="noopener">View Venue</a>
       </div>
     </article>
@@ -419,6 +427,24 @@
         <p class="wish-deck-status" id="wishDeckStatus"></p>
       </div>
 
+      <!-- Reception Invitation Card -->
+      <article class="rec-invite-card" id="receptionInvite" aria-label="Reception Invitation">
+        <span class="rec-invite-eyebrow">YOU ARE CORDIALLY INVITED</span>
+        <h3 class="rec-invite-title">Reception</h3>
+        <p class="rec-invite-msg">
+          As we begin our forever together, it would mean the world to us to celebrate this joyful new chapter with you. Please grace our reception evening with your warm presence, smiles, and blessings.
+        </p>
+        <div class="rec-invite-ornament" aria-hidden="true">
+          <span></span><i>✦</i><span></span>
+        </div>
+        <div class="rec-invite-details">
+          <p class="rec-invite-date">Wednesday, 20<sup>th</sup> January 2027</p>
+          <p class="rec-invite-venue">Bengal Taj Hotel</p>
+          <a class="rec-invite-btn" href="https://share.google/XDzsX3WVKre8aLz7K" target="_blank" rel="noopener">View Venue</a>
+        </div>
+        <p class="rec-invite-note">Your presence is the greatest gift we could ask for</p>
+      </article>
+
       <!-- the sign-off: the couple, and the day -->
       <div class="cp-sign">
         <p class="cp-couple" aria-label="Shubhraneel and Shreeparna"><span class="cp-couple__n cp-couple__n--groom">Shubhraneel</span><span class="cp-couple__amp" aria-hidden="true">&amp;</span><span class="cp-couple__n cp-couple__n--bride">Shreeparna</span></p>
@@ -461,7 +487,6 @@
       </ul>
       <p class="nav-head nav-locked">The Celebrations</p>
       <ul class="nav-list nav-list--events nav-locked">
-        <li><a href="#ev-mehndi"><span class="nav-day">16<sup>th</sup></span><span class="nav-ev">Mehendi Ceremony</span></a></li>
         <li><a href="#ev-bachelor"><span class="nav-day">17<sup>th</sup></span><span class="nav-ev">Bachelor's Party</span></a></li>
         <li><a href="#ev-mehendi"><span class="nav-day">18<sup>th</sup></span><span class="nav-ev">Haldi Ceremony</span></a></li>
         <li><a href="#ev-wedding"><span class="nav-day">18<sup>th</sup></span><span class="nav-ev">Wedding</span></a></li>
@@ -470,6 +495,7 @@
       <ul class="nav-list nav-list--close nav-locked">
         <li><a href="#countdown">The Countdown</a></li>
         <li><a href="#wishes">Best Wishes</a></li>
+        <li><a href="#receptionInvite">Reception Invitation</a></li>
       </ul>
       <p class="nav-sealed-note">Scratch the date to open the rest</p>
     </div>

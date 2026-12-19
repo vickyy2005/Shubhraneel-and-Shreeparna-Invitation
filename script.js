@@ -236,16 +236,13 @@ function initHero() {
    SECTION 3 — SCRATCH THE DATE
 ============================================================ */
 function initScratch() {
-  const section  = document.getElementById('scratchSection');
-  const aperture = document.getElementById('scratchAperture');
-  const canvas   = document.getElementById('scratchCanvas');
-  const sand     = document.getElementById('sandCanvas');
-  const hint     = document.getElementById('scratchHint');
-  const glow     = document.getElementById('scratchGlow');
-  const cta      = document.getElementById('dateCta');
+  const section   = document.getElementById('scratchSection');
+  const apertures = section ? Array.from(section.querySelectorAll('.scratch-aperture')) : [];
+  const cta       = document.getElementById('dateCta');
   let plateTouched = false;
+  let anyRevealed  = false;
 
-  if (!section || !aperture || !canvas) { DATES_GATE.open(); JOURNEY.open(); return; }
+  if (!section || !apertures.length) { DATES_GATE.open(); JOURNEY.open(); return; }
 
   JOURNEY.seal();
 
@@ -262,281 +259,7 @@ function initScratch() {
   const GRID_W = 36;
   const GRID_H = 15;
   const REVEAL_AT = 0.58;
-
-  let cells = null, totalInside = 0, erasedCount = 0;
-  let inited = false, completed = false;
-  let ctx = null, cssW = 0, cssH = 0, brush = 30;
-  let brushStamp = null;
-  let dragging = false, lastX = 0, lastY = 0;
-  let hintCleared = false;
-
-  /* ── the flecks thrown off under the finger ── */
-  let sctx = null, grains = [], grainFrame = 0;
   const GRAIN_TINTS = [[246, 222, 196], [214, 168, 128], [176, 120, 92]];
-
-  function spawnGrains(x, y, count) {
-    if (!sctx) return;
-    for (let i = 0; i < count; i++) {
-      const angle = Math.random() * 1.4 + Math.PI * 1.3;
-      const speed = 0.6 + Math.random() * 1.7;
-      const r = 0.9 + Math.random() * 1.5;
-      grains.push({
-        x: x + (Math.random() - 0.5) * 8,
-        y: y + (Math.random() - 0.5) * 6,
-        vx: Math.cos(angle) * speed * (Math.random() < 0.5 ? -1 : 1) * 0.55,
-        vy: Math.sin(angle) * speed - 0.4,
-        r0: r,
-        life: 50 + Math.random() * 34,
-        age: 0,
-        tint: GRAIN_TINTS[(grains.length + i) % GRAIN_TINTS.length]
-      });
-    }
-    if (!grainFrame) grainFrame = requestAnimationFrame(stepGrains);
-  }
-
-  function stepGrains() {
-    if (!sctx) { grainFrame = 0; return; }
-    sctx.clearRect(0, 0, cssW, cssH);
-    const next = [];
-    for (let i = 0; i < grains.length; i++) {
-      const p = grains[i];
-      p.age++;
-      if (p.age >= p.life) continue;
-      p.vy += 0.028;
-      p.vx *= 0.985;
-      p.vy *= 0.993;
-      p.x += p.vx;
-      p.y += p.vy;
-      const t = p.age / p.life;
-      const [cr, cg, cb] = p.tint;
-      sctx.beginPath();
-      sctx.fillStyle = `rgba(${cr},${cg},${cb},${((1 - t) * 0.9).toFixed(3)})`;
-      sctx.arc(p.x, p.y, Math.max(0.35, p.r0 * (1 - t * 0.5)), 0, Math.PI * 2);
-      sctx.fill();
-      next.push(p);
-    }
-    grains = next;
-    grainFrame = grains.length ? requestAnimationFrame(stepGrains) : 0;
-  }
-
-  /* feathered stamp — a hard disc reads as a punched hole */
-  function buildBrushStamp() {
-    const r = brush;
-    const size = Math.ceil(r * 2);
-    const off = document.createElement('canvas');
-    off.width = off.height = size;
-    const bctx = off.getContext('2d');
-    const g = bctx.createRadialGradient(r, r, 0, r, r, r);
-    g.addColorStop(0.00, 'rgba(0,0,0,1)');
-    g.addColorStop(0.48, 'rgba(0,0,0,0.88)');
-    g.addColorStop(0.74, 'rgba(0,0,0,0.42)');
-    g.addColorStop(0.91, 'rgba(0,0,0,0.13)');
-    g.addColorStop(1.00, 'rgba(0,0,0,0)');
-    bctx.fillStyle = g;
-    bctx.fillRect(0, 0, size, size);
-    brushStamp = off;
-  }
-
-  function ovalPath(c) {
-    c.beginPath();
-    c.ellipse(cssW / 2, cssH / 2, cssW / 2, cssH / 2, 0, 0, Math.PI * 2);
-  }
-
-  /* offsetWidth/Height ignore the stage's entry transform */
-  function initFoil() {
-    const w = canvas.offsetWidth;
-    const h = canvas.offsetHeight;
-    if (w < 4 || h < 4) return false;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cssW = w; cssH = h;
-    canvas.width  = Math.round(cssW * dpr);
-    canvas.height = Math.round(cssH * dpr);
-    ctx = canvas.getContext('2d');
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    brush = Math.max(22, Math.min(cssW, cssH) * 0.26);
-    buildBrushStamp();
-
-    if (sand) {
-      sand.width  = Math.round(cssW * dpr);
-      sand.height = Math.round(cssH * dpr);
-      sctx = sand.getContext('2d');
-      sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    ctx.clearRect(0, 0, cssW, cssH);
-    ctx.save();
-    ovalPath(ctx);
-    ctx.clip();
-    /* an OPAQUE rose-gold base first: the date sits behind this canvas,
-       and the foil art's soft edge alone would let it show through */
-    const base = ctx.createLinearGradient(0, 0, cssW, cssH);
-    base.addColorStop(0.00, '#e9c9ad');
-    base.addColorStop(0.45, '#c99a7a');
-    base.addColorStop(1.00, '#a8775a');
-    ctx.fillStyle = base;
-    ctx.fillRect(0, 0, cssW, cssH);
-    if (foilLoaded) {
-      /* overscan a touch so the art's own soft rim falls outside the oval */
-      const ox = cssW * 0.02, oy = cssH * 0.03;
-      ctx.drawImage(foilImg, FOIL_SRC.x, FOIL_SRC.y, FOIL_SRC.w, FOIL_SRC.h,
-        -ox, -oy, cssW + ox * 2, cssH + oy * 2);
-    }
-    ctx.restore();
-
-    if (!cells) {
-      cells = new Uint8Array(GRID_W * GRID_H);
-      totalInside = 0;
-      for (let y = 0; y < GRID_H; y++) {
-        for (let x = 0; x < GRID_W; x++) {
-          const dx = (x + 0.5) / GRID_W - 0.5;
-          const dy = (y + 0.5) / GRID_H - 0.5;
-          if (dx * dx * 4 + dy * dy * 4 <= 1) totalInside++;
-        }
-      }
-    }
-    inited = true;
-    return true;
-  }
-
-  /* glitter arriving after the first paint is laid in — only while the
-     foil is untouched, or it would repair the scratch */
-  foilImg.addEventListener('load', () => {
-    if (inited && !completed && erasedCount === 0) initFoil();
-  });
-
-  /* paint the foil BEFORE the stage fades in, so the date is never seen
-     bare behind an empty canvas */
-  function startSection() {
-    if (section.classList.contains('is-in')) return;
-    initFoil();
-    section.classList.add('is-in');
-    /* the card is the only way on — a guest who cannot make the gesture
-       is not shut out of the invitation by it */
-    window.setTimeout(() => { if (!completed) completeReveal(); }, 90000);
-  }
-
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting && e.intersectionRatio > 0.2) {
-          startSection();
-          io.disconnect();
-        }
-      });
-    }, { threshold: [0, 0.2, 0.5] });
-    io.observe(section);
-  } else {
-    startSection();
-  }
-
-  function eraseStroke(x0, y0, x1, y1) {
-    if (!inited && !initFoil()) return;
-    if (!brushStamp) buildBrushStamp();
-
-    ctx.save();
-    ovalPath(ctx);
-    ctx.clip();
-    ctx.globalCompositeOperation = 'destination-out';
-    const r = brush;
-    const dist = Math.hypot(x1 - x0, y1 - y0);
-    const steps = Math.max(1, Math.ceil(dist / (r * 0.18)));
-    for (let i = 0; i <= steps; i++) {
-      const t = i / steps;
-      ctx.drawImage(brushStamp, x0 + (x1 - x0) * t - r, y0 + (y1 - y0) * t - r);
-    }
-    ctx.restore();
-
-    markCells(x0, y0, x1, y1);
-
-    if (hint && !hintCleared) {
-      hint.style.animation = 'none';
-      const o = Math.max(0, 1 - (erasedCount / totalInside) / 0.2);
-      hint.style.opacity = o.toFixed(2);
-      if (o <= 0) hintCleared = true;
-    }
-
-    if (erasedCount / totalInside >= REVEAL_AT && !completed) completeReveal();
-  }
-
-  function markCells(x0, y0, x1, y1) {
-    const r = brush * 0.55;
-    const steps = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 6));
-    const cellRX = Math.max(1, Math.ceil(r / cssW * GRID_W));
-    const cellRY = Math.max(1, Math.ceil(r / cssH * GRID_H));
-    for (let s = 0; s <= steps; s++) {
-      const t = s / steps;
-      const cx = Math.floor((x0 + (x1 - x0) * t) / cssW * GRID_W);
-      const cy = Math.floor((y0 + (y1 - y0) * t) / cssH * GRID_H);
-      for (let dy = -cellRY; dy <= cellRY; dy++) {
-        for (let dx = -cellRX; dx <= cellRX; dx++) {
-          const gx = cx + dx, gy = cy + dy;
-          if (gx < 0 || gy < 0 || gx >= GRID_W || gy >= GRID_H) continue;
-          const idx = gy * GRID_W + gx;
-          if (cells[idx]) continue;
-          const ox = (gx + 0.5) / GRID_W - 0.5;
-          const oy = (gy + 0.5) / GRID_H - 0.5;
-          if (ox * ox * 4 + oy * oy * 4 > 1) continue;
-          cells[idx] = 1;
-          erasedCount++;
-        }
-      }
-    }
-  }
-
-  function completeReveal() {
-    completed = true;
-    DATES_GATE.open();
-    aperture.classList.add('is-revealed');
-    aperture.classList.remove('is-scratching');
-    section.classList.add('is-revealed');
-    /* stop the pulse too — a running animation outranks the inline
-       opacity, and the keyboard and failsafe paths never scratched it off */
-    if (hint) { hint.style.animation = 'none'; hint.style.opacity = '0'; }
-    if (glow) glow.classList.remove('is-active');
-    /* hand the gesture back to the page — touch-action:none would leave a
-       dead patch a thumb cannot scroll past */
-    canvas.style.touchAction = 'auto';
-    canvas.style.pointerEvents = 'none';
-    canvas.removeAttribute('tabindex');
-    canvas.removeAttribute('role');
-    sweepFoilAway();
-    startPetalShower();
-    const line = section.querySelector('.sh-cta');
-    if (line) line.classList.add('is-swapping');
-
-    window.setTimeout(() => {
-      if (!cta) return;
-      cta.classList.add('is-in');
-      /* on a short phone the plate arrives below the fold — bring it up,
-         never pushing the date off the top, never under a thumb */
-      window.setTimeout(() => {
-        if (plateTouched) return;
-        const r = cta.getBoundingClientRect();
-        const over = r.bottom - (window.innerHeight - 40);
-        if (over <= 0) return;
-        const by = Math.min(over, Math.max(0, aperture.getBoundingClientRect().top - 12));
-        if (by > 4) window.scrollBy({ top: by, behavior: 'smooth' });
-      }, 700);
-    }, 1300);
-  }
-
-  function sweepFoilAway() {
-    if (!ctx) return;
-    const t0 = performance.now();
-    const DUR = 600;
-    const step = (now) => {
-      const k = Math.min(1, (now - t0) / DUR);
-      ctx.save();
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.globalAlpha = 0.16 + k * 0.3;
-      ovalPath(ctx);
-      ctx.fill();
-      ctx.restore();
-      if (k < 1) requestAnimationFrame(step);
-      else ctx.clearRect(0, 0, cssW, cssH);
-    };
-    requestAnimationFrame(step);
-  }
 
   /* ── blossom over the section ──
      Drawn, not loaded: soft five-tone petals in the blush and rose of the
@@ -647,62 +370,341 @@ function initScratch() {
     if (!petalFrame) petalFrame = requestAnimationFrame(stepPetals);
   }
 
-  /* ── the finger ── */
-  function localPoint(e) {
-    const rect = canvas.getBoundingClientRect();
-    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  function onCardRevealed(apertureEl) {
+    startPetalShower();
+    if (anyRevealed) return;
+    anyRevealed = true;
+    DATES_GATE.open();
+    section.classList.add('is-revealed');
+    const line = section.querySelector('.sh-cta');
+    if (line) line.classList.add('is-swapping');
+
+    window.setTimeout(() => {
+      if (!cta) return;
+      cta.classList.add('is-in');
+      /* on a short phone the plate arrives below the fold — bring it up,
+         never pushing the date off the top, never under a thumb */
+      window.setTimeout(() => {
+        if (plateTouched) return;
+        const r = cta.getBoundingClientRect();
+        const over = r.bottom - (window.innerHeight - 40);
+        if (over <= 0) return;
+        const by = Math.min(over, Math.max(0, apertureEl.getBoundingClientRect().top - 12));
+        if (by > 4) window.scrollBy({ top: by, behavior: 'smooth' });
+      }, 700);
+    }, 1300);
   }
-  function moveGlow(x, y) {
-    if (glow) glow.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-  }
 
-  canvas.addEventListener('pointerdown', (e) => {
-    if (completed) return;
-    e.preventDefault();
-    if (!inited && !initFoil()) return;
-    dragging = true;
-    aperture.classList.add('is-scratching');
-    const p = localPoint(e);
-    lastX = p.x; lastY = p.y;
-    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
-    moveGlow(lastX, lastY);
-    if (glow) glow.classList.add('is-active');
-    eraseStroke(lastX - 0.1, lastY - 0.1, lastX, lastY);
-  });
+  function setupScratchCard(aperture) {
+    const canvas = aperture.querySelector('.scratch-canvas');
+    const sand   = aperture.querySelector('.sand-canvas');
+    const hint   = aperture.querySelector('.scratch-hint');
+    const glow   = aperture.querySelector('.scratch-glow');
+    if (!canvas) return null;
 
-  canvas.addEventListener('pointermove', (e) => {
-    if (!dragging || completed) return;
-    e.preventDefault();
-    const p = localPoint(e);
-    eraseStroke(lastX, lastY, p.x, p.y);
-    const speed = Math.hypot(p.x - lastX, p.y - lastY);
-    if (speed > 1.5) spawnGrains(p.x, p.y, Math.min(4, 1 + Math.floor(speed / 12)));
-    lastX = p.x; lastY = p.y;
-    moveGlow(p.x, p.y);
-  });
+    let cells = null, totalInside = 0, erasedCount = 0;
+    let inited = false, completed = false;
+    let ctx = null, cssW = 0, cssH = 0, brush = 30;
+    let brushStamp = null;
+    let dragging = false, lastX = 0, lastY = 0;
+    let hintCleared = false;
+    let sctx = null, grains = [], grainFrame = 0;
 
-  function endScratch(e) {
-    if (e && canvas.hasPointerCapture && canvas.hasPointerCapture(e.pointerId)) {
-      try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+    function spawnGrains(x, y, count) {
+      if (!sctx) return;
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * 1.4 + Math.PI * 1.3;
+        const speed = 0.6 + Math.random() * 1.7;
+        const r = 0.9 + Math.random() * 1.5;
+        grains.push({
+          x: x + (Math.random() - 0.5) * 8,
+          y: y + (Math.random() - 0.5) * 6,
+          vx: Math.cos(angle) * speed * (Math.random() < 0.5 ? -1 : 1) * 0.55,
+          vy: Math.sin(angle) * speed - 0.4,
+          r0: r,
+          life: 50 + Math.random() * 34,
+          age: 0,
+          tint: GRAIN_TINTS[(grains.length + i) % GRAIN_TINTS.length]
+        });
+      }
+      if (!grainFrame) grainFrame = requestAnimationFrame(stepGrains);
     }
-    dragging = false;
-    aperture.classList.remove('is-scratching');
-    if (glow) glow.classList.remove('is-active');
-  }
-  canvas.addEventListener('pointerup', endScratch);
-  canvas.addEventListener('pointercancel', endScratch);
-  canvas.addEventListener('pointerleave', endScratch);
 
-  /* keyboard and assistive tech cannot drag a foil off */
-  canvas.setAttribute('tabindex', '0');
-  canvas.setAttribute('role', 'button');
-  canvas.addEventListener('keydown', (e) => {
-    if (completed) return;
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); completeReveal(); }
+    function stepGrains() {
+      if (!sctx) { grainFrame = 0; return; }
+      sctx.clearRect(0, 0, cssW, cssH);
+      const next = [];
+      for (let i = 0; i < grains.length; i++) {
+        const p = grains[i];
+        p.age++;
+        if (p.age >= p.life) continue;
+        p.vy += 0.028;
+        p.vx *= 0.985;
+        p.vy *= 0.993;
+        p.x += p.vx;
+        p.y += p.vy;
+        const t = p.age / p.life;
+        const [cr, cg, cb] = p.tint;
+        sctx.beginPath();
+        sctx.fillStyle = `rgba(${cr},${cg},${cb},${((1 - t) * 0.9).toFixed(3)})`;
+        sctx.arc(p.x, p.y, Math.max(0.35, p.r0 * (1 - t * 0.5)), 0, Math.PI * 2);
+        sctx.fill();
+        next.push(p);
+      }
+      grains = next;
+      grainFrame = grains.length ? requestAnimationFrame(stepGrains) : 0;
+    }
+
+    function buildBrushStamp() {
+      const r = brush;
+      const size = Math.ceil(r * 2);
+      const off = document.createElement('canvas');
+      off.width = off.height = size;
+      const bctx = off.getContext('2d');
+      const g = bctx.createRadialGradient(r, r, 0, r, r, r);
+      g.addColorStop(0.00, 'rgba(0,0,0,1)');
+      g.addColorStop(0.48, 'rgba(0,0,0,0.88)');
+      g.addColorStop(0.74, 'rgba(0,0,0,0.42)');
+      g.addColorStop(0.91, 'rgba(0,0,0,0.13)');
+      g.addColorStop(1.00, 'rgba(0,0,0,0)');
+      bctx.fillStyle = g;
+      bctx.fillRect(0, 0, size, size);
+      brushStamp = off;
+    }
+
+    function ovalPath(c) {
+      c.beginPath();
+      c.ellipse(cssW / 2, cssH / 2, cssW / 2, cssH / 2, 0, 0, Math.PI * 2);
+    }
+
+    function initFoil() {
+      const w = canvas.offsetWidth;
+      const h = canvas.offsetHeight;
+      if (w < 4 || h < 4) return false;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cssW = w; cssH = h;
+      canvas.width  = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
+      ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      brush = Math.max(22, Math.min(cssW, cssH) * 0.26);
+      buildBrushStamp();
+
+      if (sand) {
+        sand.width  = Math.round(cssW * dpr);
+        sand.height = Math.round(cssH * dpr);
+        sctx = sand.getContext('2d');
+        sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      ctx.clearRect(0, 0, cssW, cssH);
+      ctx.save();
+      ovalPath(ctx);
+      ctx.clip();
+      const base = ctx.createLinearGradient(0, 0, cssW, cssH);
+      base.addColorStop(0.00, '#e9c9ad');
+      base.addColorStop(0.45, '#c99a7a');
+      base.addColorStop(1.00, '#a8775a');
+      ctx.fillStyle = base;
+      ctx.fillRect(0, 0, cssW, cssH);
+      if (foilLoaded) {
+        const ox = cssW * 0.02, oy = cssH * 0.03;
+        ctx.drawImage(foilImg, FOIL_SRC.x, FOIL_SRC.y, FOIL_SRC.w, FOIL_SRC.h,
+          -ox, -oy, cssW + ox * 2, cssH + oy * 2);
+      }
+      ctx.restore();
+
+      if (!cells) {
+        cells = new Uint8Array(GRID_W * GRID_H);
+        totalInside = 0;
+        for (let y = 0; y < GRID_H; y++) {
+          for (let x = 0; x < GRID_W; x++) {
+            const dx = (x + 0.5) / GRID_W - 0.5;
+            const dy = (y + 0.5) / GRID_H - 0.5;
+            if (dx * dx * 4 + dy * dy * 4 <= 1) totalInside++;
+          }
+        }
+      }
+      inited = true;
+      return true;
+    }
+
+    function markCells(x0, y0, x1, y1) {
+      const r = brush * 0.55;
+      const steps = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 6));
+      const cellRX = Math.max(1, Math.ceil(r / cssW * GRID_W));
+      const cellRY = Math.max(1, Math.ceil(r / cssH * GRID_H));
+      for (let s = 0; s <= steps; s++) {
+        const t = s / steps;
+        const cx = Math.floor((x0 + (x1 - x0) * t) / cssW * GRID_W);
+        const cy = Math.floor((y0 + (y1 - y0) * t) / cssH * GRID_H);
+        for (let dy = -cellRY; dy <= cellRY; dy++) {
+          for (let dx = -cellRX; dx <= cellRX; dx++) {
+            const gx = cx + dx, gy = cy + dy;
+            if (gx < 0 || gy < 0 || gx >= GRID_W || gy >= GRID_H) continue;
+            const idx = gy * GRID_W + gx;
+            if (cells[idx]) continue;
+            const ox = (gx + 0.5) / GRID_W - 0.5;
+            const oy = (gy + 0.5) / GRID_H - 0.5;
+            if (ox * ox * 4 + oy * oy * 4 > 1) continue;
+            cells[idx] = 1;
+            erasedCount++;
+          }
+        }
+      }
+    }
+
+    function sweepFoilAway() {
+      if (!ctx) return;
+      const t0 = performance.now();
+      const DUR = 600;
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / DUR);
+        ctx.save();
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.globalAlpha = 0.16 + k * 0.3;
+        ovalPath(ctx);
+        ctx.fill();
+        ctx.restore();
+        if (k < 1) requestAnimationFrame(step);
+        else ctx.clearRect(0, 0, cssW, cssH);
+      };
+      requestAnimationFrame(step);
+    }
+
+    function completeReveal() {
+      if (completed) return;
+      completed = true;
+      aperture.classList.add('is-revealed');
+      aperture.classList.remove('is-scratching');
+      if (hint) { hint.style.animation = 'none'; hint.style.opacity = '0'; }
+      if (glow) glow.classList.remove('is-active');
+      canvas.style.touchAction = 'auto';
+      canvas.style.pointerEvents = 'none';
+      canvas.removeAttribute('tabindex');
+      canvas.removeAttribute('role');
+      sweepFoilAway();
+      onCardRevealed(aperture);
+    }
+
+    function eraseStroke(x0, y0, x1, y1) {
+      if (!inited && !initFoil()) return;
+      if (!brushStamp) buildBrushStamp();
+
+      ctx.save();
+      ovalPath(ctx);
+      ctx.clip();
+      ctx.globalCompositeOperation = 'destination-out';
+      const r = brush;
+      const dist = Math.hypot(x1 - x0, y1 - y0);
+      const steps = Math.max(1, Math.ceil(dist / (r * 0.18)));
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        ctx.drawImage(brushStamp, x0 + (x1 - x0) * t - r, y0 + (y1 - y0) * t - r);
+      }
+      ctx.restore();
+
+      markCells(x0, y0, x1, y1);
+
+      if (hint && !hintCleared) {
+        hint.style.animation = 'none';
+        const o = Math.max(0, 1 - (erasedCount / totalInside) / 0.2);
+        hint.style.opacity = o.toFixed(2);
+        if (o <= 0) hintCleared = true;
+      }
+
+      if (erasedCount / totalInside >= REVEAL_AT && !completed) completeReveal();
+    }
+
+    function localPoint(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+    function moveGlow(x, y) {
+      if (glow) glow.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (completed) return;
+      e.preventDefault();
+      if (!inited && !initFoil()) return;
+      dragging = true;
+      aperture.classList.add('is-scratching');
+      const p = localPoint(e);
+      lastX = p.x; lastY = p.y;
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+      moveGlow(lastX, lastY);
+      if (glow) glow.classList.add('is-active');
+      eraseStroke(lastX - 0.1, lastY - 0.1, lastX, lastY);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!dragging || completed) return;
+      e.preventDefault();
+      const p = localPoint(e);
+      eraseStroke(lastX, lastY, p.x, p.y);
+      const speed = Math.hypot(p.x - lastX, p.y - lastY);
+      if (speed > 1.5) spawnGrains(p.x, p.y, Math.min(4, 1 + Math.floor(speed / 12)));
+      lastX = p.x; lastY = p.y;
+      moveGlow(p.x, p.y);
+    });
+
+    function endScratch(e) {
+      if (e && canvas.hasPointerCapture && canvas.hasPointerCapture(e.pointerId)) {
+        try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+      dragging = false;
+      aperture.classList.remove('is-scratching');
+      if (glow) glow.classList.remove('is-active');
+    }
+    canvas.addEventListener('pointerup', endScratch);
+    canvas.addEventListener('pointercancel', endScratch);
+    canvas.addEventListener('pointerleave', endScratch);
+
+    canvas.setAttribute('tabindex', '0');
+    canvas.setAttribute('role', 'button');
+    canvas.addEventListener('keydown', (e) => {
+      if (completed) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); completeReveal(); }
+    });
+
+    return {
+      initFoil,
+      refreshIfUntouched: () => { if (inited && !completed && erasedCount === 0) initFoil(); },
+      resize: () => { if (!completed && erasedCount === 0) { inited = false; initFoil(); } },
+      completeReveal
+    };
+  }
+
+  const cards = apertures.map(setupScratchCard).filter(Boolean);
+
+  foilImg.addEventListener('load', () => {
+    cards.forEach((c) => c.refreshIfUntouched());
   });
+
+  function startSection() {
+    if (section.classList.contains('is-in')) return;
+    cards.forEach((c) => c.initFoil());
+    section.classList.add('is-in');
+    window.setTimeout(() => { cards.forEach((c) => c.completeReveal()); }, 90000);
+  }
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting && e.intersectionRatio > 0.2) {
+          startSection();
+          io.disconnect();
+        }
+      });
+    }, { threshold: [0, 0.2, 0.5] });
+    io.observe(section);
+  } else {
+    startSection();
+  }
 
   window.addEventListener('resize', () => {
-    if (!completed && erasedCount === 0) { inited = false; initFoil(); }
+    cards.forEach((c) => c.resize());
     if (petalFrame) sizePetalCanvas();
   });
 

@@ -40,7 +40,7 @@
   --paper: #f3eadd;
 
   --font-script: 'Great Vibes', 'Pinyon Script', cursive;
-  --font-name: 'Anastasia Script', 'Great Vibes', cursive;
+  --font-name: 'Great Vibes', 'Pinyon Script', cursive;
   --font-date: 'Bodoni Moda', 'Didot', Georgia, serif;
   --font-caps: 'Cinzel', 'Times New Roman', serif;
   --font-body: 'Cormorant Garamond', Georgia, serif;
@@ -279,27 +279,43 @@ sup {
   z-index: 3;
   left: 0;
   right: 0;
-  /* Shifted up into the clear sky so names and place stay clear of backdrop architecture on mobile */
-  top: 17cqw;
-  padding: 0 20cqw;
+  /* Centered cleanly in the open sky below the upper leaves and clear of the boughs */
+  top: 24cqw;
+  padding: 0 12cqw;
   text-align: center;
   color: var(--wine);
+}
+/* Soft feathered ivory glow behind hero text so it reads clearly against the pastel sky */
+.hero-content::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 4cqw;
+  right: 4cqw;
+  top: -8cqw;
+  bottom: -8cqw;
+  pointer-events: none;
+  background: radial-gradient(ellipse 68% 60% at 50% 50%,
+    rgba(255, 250, 243, 0.84) 0%,
+    rgba(255, 250, 243, 0.56) 45%,
+    rgba(255, 250, 243, 0.18) 68%,
+    rgba(255, 250, 243, 0) 84%);
 }
 
 .hero-eyebrow {
   font-family: var(--font-caps);
-  font-size: clamp(0.66rem, 3.1cqw, 0.9rem);
-  font-weight: 600;
+  font-size: clamp(0.68rem, 3cqw, 0.88rem);
+  font-weight: 700;
   letter-spacing: 0.3em;
   text-indent: 0.3em;
   text-transform: uppercase;
-  color: var(--wine);
-  text-shadow: 0 0 10px rgba(255, 250, 243, 0.95), 0 0 2px rgba(255, 250, 243, 0.9);
+  color: var(--wine-deep);
+  text-shadow: 0 0 8px rgba(255, 250, 243, 0.98), 0 0 2px rgba(255, 250, 243, 0.95);
   opacity: 0;
 }
 
 .hero-names {
-  margin-top: 1.4cqw;
+  margin-top: 1.8cqw;
   font-family: var(--font-name);
   color: var(--name-ink);
   line-height: 0.95;
@@ -309,41 +325,38 @@ sup {
   display: block;
   opacity: 0;
   text-shadow:
-    0 0 18px rgba(255, 250, 243, 0.95),
-    0 0 6px rgba(255, 250, 243, 0.85);
+    0 0 2px rgba(255, 250, 243, 0.96),
+    0 0 10px rgba(255, 250, 243, 0.92),
+    0 0 24px rgba(255, 250, 243, 0.85);
 }
-.hn-line { font-size: 11.2cqw; line-height: 1.04; padding: 0 0.2em; }
-/* Centred by INK, not by advance: Anastasia's capitals swing far out
-   to the left while the words end on a short tail, so a box-centred
-   name sits right of the axis. `left` rather than a transform,
-   which the write-on animations own. Same offsets on the card below. */
+.hn-line { font-size: 10.8cqw; line-height: 1.08; padding: 0 0.2em; }
 .hn-line--bride,
-.inv-name--bride { position: relative; left: -0.08em; }
+.inv-name--bride { position: relative; left: 0; }
 .hn-line--groom,
-.inv-name--groom { position: relative; left: -0.08em; }
+.inv-name--groom { position: relative; left: 0; }
 .hn-amp {
   /* Cormorant's italic ampersand, in gold: a script one between two
      script names turns the three into one tangle */
   font-family: var(--font-body);
   font-style: italic;
-  font-weight: 500;
-  font-size: 8cqw;
+  font-weight: 600;
+  font-size: 7.4cqw;
   line-height: 1;
-  margin: 0.2cqw 0;
+  margin: 0.4cqw 0;
   color: var(--gold-deep);
 }
 
 .hero-place {
   margin-top: 3cqw;
   font-family: var(--font-caps);
-  font-size: clamp(0.78rem, 3.9cqw, 1.05rem);
-  font-weight: 600;
+  font-size: clamp(0.78rem, 3.6cqw, 1rem);
+  font-weight: 700;
   letter-spacing: 0.28em;
   text-indent: 0.28em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--wine);
-  text-shadow: 0 0 10px rgba(255, 250, 243, 0.95), 0 0 2px rgba(255, 250, 243, 0.9);
+  color: var(--wine-deep);
+  text-shadow: 0 0 8px rgba(255, 250, 243, 0.98), 0 0 2px rgba(255, 250, 243, 0.95);
   opacity: 0;
 }
 
@@ -447,13 +460,16 @@ sup {
   pointer-events: none;
 }
 
-/* the 941x1672 canvas every layer of this card is drawn on */
+/* stacked layout inside Save the Date so both Wedding and Reception oval cards fit cleanly on one screen */
 .scratch-stage {
   position: relative;
   z-index: 2;
   container-type: inline-size;
   width: 100%;
-  aspect-ratio: 941 / 1672;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(54px, 8svh, 80px) 0 clamp(64px, 9svh, 92px);
   opacity: 0;
   transform: translateY(18px);
   transition: opacity 1000ms var(--ease-soft), transform 1200ms var(--ease-out);
@@ -461,12 +477,11 @@ sup {
 .scratch-section.is-in .scratch-stage { opacity: 1; transform: none; }
 
 .scratch-heading {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 66.5%;
+  position: relative;
+  width: 100%;
   padding: 0 16px;
   text-align: center;
+  margin-bottom: 1.5cqw;
 }
 .sh-eyebrow {
   font-family: var(--font-script);
@@ -507,6 +522,39 @@ sup {
 }
 .sh-cta.is-swapping { opacity: 0; }
 
+.scratch-cards {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3cqw;
+}
+
+.scratch-card-block {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sc-label {
+  font-family: var(--font-caps);
+  font-size: clamp(0.76rem, 3.5cqw, 0.96rem);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  text-transform: uppercase;
+  color: var(--wine);
+  margin-bottom: 0.5cqw;
+  text-shadow: 0 0 10px rgba(255, 250, 243, 0.95);
+}
+
+.scratch-oval {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 941 / 518;
+}
+
 .scratch-frame-img {
   position: absolute;
   inset: 0;
@@ -516,13 +564,13 @@ sup {
   filter: drop-shadow(0 6px 14px rgba(110, 26, 46, 0.18));
 }
 
-/* the oval window, 4px inside the frame's cream (see index.html) */
+/* the oval window inside scratch_frame_oval.webp (941x518) */
 .scratch-aperture {
   position: absolute;
   left: 10.1%;
-  top: 40.73%;
+  top: 20.27%;
   width: 80.13%;
-  height: 18.84%;
+  height: 60.81%;
   clip-path: ellipse(50% 50% at 50% 50%);
 }
 
@@ -677,12 +725,11 @@ sup {
 }
 .scratch-glow.is-active { opacity: 1; }
 
-/* note + plate, below the frame's lower rim (frame ends at 64.4%) */
+/* note + plate, below the lower frame */
 .scratch-after {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 67%;
+  position: relative;
+  width: 100%;
+  margin-top: 4cqw;
   display: grid;
   place-items: center;
   padding: 0 16px;
@@ -876,6 +923,14 @@ body.is-sealed .invite-screen { display: none; }
   text-transform: uppercase;
   color: var(--wine);
 }
+.inv-sacred--bn {
+  font-family: 'Noto Serif Bengali', serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 3.3cqi;
+  letter-spacing: 0;
+  text-transform: none;
+}
 
 /* The blessing is ONE block, as on the printed card: the head and each
    grandparents' line set alike, every couple on its own single line
@@ -885,11 +940,11 @@ body.is-sealed .invite-screen { display: none; }
 .inv-blessing-head,
 .inv-blessing {
   margin-top: 3.2cqi;
-  font-family: var(--font-body);
+  font-family: var(--font-caps);
   font-weight: 700;
-  font-size: 2.56cqi;
-  line-height: 1.36;
-  letter-spacing: 0.015em;
+  font-size: 2.35cqi;
+  line-height: 1.42;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--wine);
 }
@@ -914,8 +969,8 @@ body.is-sealed .invite-screen { display: none; }
 
 .inv-name {
   font-family: var(--font-name);
-  font-size: 9.8cqi;
-  line-height: 1.05;
+  font-size: 10.4cqi;
+  line-height: 1.06;
   color: var(--name-ink);
   padding: 0 0.12em;
 }
@@ -923,15 +978,14 @@ body.is-sealed .invite-screen { display: none; }
 
 .inv-parents {
   margin-top: 2.0cqi;
-  font-family: var(--font-body);
-  font-style: italic;
+  font-family: var(--font-caps);
+  font-style: normal;
   font-weight: 700;
-  /* small caps in brackets, as printed. Kept clear of the bottom corner
-     sprigs (they fill 79-87% down, 14.6-24% in from each side): the
-     whole stack is short enough that this line ends above them */
-  font-size: 2.5cqi;
-  line-height: 1.32;
-  letter-spacing: 0.03em;
+  /* upright Cinzel bold in brackets, kept clear of the bottom corner
+     sprigs (they fill 79-87% down, 14.6-24% in from each side) */
+  font-size: 2.25cqi;
+  line-height: 1.42;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--olive);
 }
@@ -1024,10 +1078,9 @@ body.is-sealed .invite-screen { display: none; }
    scenes): --ev-deep is where the card ENDS, --ev-mid tints the way
    down, and --ev-from is the card above's --ev-deep, which this card's
    top band starts from — so every join is one colour meeting itself. */
-#ev-mehndi  { --ev-floor: 132, 168, 114; --ev-deep: 34, 72, 48;     --ev-mid: 78, 118, 72;  --ev-from: 251, 222, 208; }
 #ev-dandia,
 #ev-sagan,
-#ev-bachelor { --ev-floor: 37, 23, 64;    --ev-deep: 16, 9, 29;      --ev-mid: 55, 35, 95;   --ev-from: 34, 72, 48; }
+#ev-bachelor { --ev-floor: 37, 23, 64;    --ev-deep: 16, 9, 29;      --ev-mid: 55, 35, 95;   --ev-from: 251, 222, 208; }
 #ev-chowki  { --ev-floor: 200, 120, 45;  --ev-deep: 112, 40, 18;    --ev-mid: 142, 60, 26;  --ev-from: 16, 9, 29; }
 #ev-mehendi,
 #ev-haldi   { --ev-floor: 231, 187, 126; --ev-deep: 240, 190, 96;   --ev-mid: 232, 162, 57; --ev-from: 16, 9, 29; }
@@ -1363,6 +1416,17 @@ body.is-sealed .events { display: none; }
   font-variant-numeric: lining-nums;
   text-wrap: balance;
   color: rgba(255, 240, 222, 0.86);
+}
+.ev-dress-label {
+  margin-top: 0;
+  margin-bottom: 0.8cqw;
+  font-family: var(--font-caps);
+  font-size: 2.9cqw;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-light);
 }
 .ev-map {
   display: inline-block;
@@ -2040,7 +2104,7 @@ body.is-sealed .wishes-screen { display: none; }
 }
 .cp-couple__n {
   font-family: var(--font-name);
-  font-size: 6.4cqw;
+  font-size: 7.0cqw;
   line-height: 1.25;
   color: var(--name-ink);
   text-shadow: 0 0 12px rgba(255, 250, 243, 0.95);
@@ -3098,4 +3162,134 @@ body.is-sealed .nav-sealed-note { display: block; }
 
 .wish-deck-status:empty {
   display: none;
+}
+
+/* ── Dedicated Reception Invitation Card ─────────────────────────────────── */
+.rec-invite-card {
+  position: relative;
+  margin: 44px auto 8px;
+  padding: 36px 26px 32px;
+  max-width: 100%;
+  background: #fffcf8;
+  border: 1px solid rgba(184, 144, 79, 0.35);
+  box-shadow: 0 14px 36px -8px rgba(80, 30, 40, 0.14);
+  text-align: center;
+  scroll-margin-top: 24px;
+}
+
+.rec-invite-card::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(184, 144, 79, 0.22);
+  pointer-events: none;
+}
+
+.rec-invite-eyebrow {
+  display: block;
+  font-family: var(--font-caps);
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin: 0 0 8px;
+}
+
+.rec-invite-title {
+  font-family: var(--font-script);
+  font-size: clamp(38px, 6vw, 48px);
+  font-weight: 400;
+  color: var(--name-ink);
+  line-height: 1.1;
+  margin: 0 0 14px;
+}
+
+.rec-invite-msg {
+  font-family: var(--font-body);
+  font-size: clamp(16px, 2.2vw, 18.5px);
+  line-height: 1.65;
+  color: #4b3d39;
+  margin: 0 auto 20px;
+  max-width: 36ch;
+}
+
+.rec-invite-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 18px;
+  width: min(190px, 64%);
+  color: var(--gold-deep);
+}
+
+.rec-invite-ornament span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(184, 144, 79, 0.6), transparent);
+}
+
+.rec-invite-ornament i {
+  font-style: normal;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.rec-invite-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.rec-invite-date {
+  font-family: var(--font-date);
+  font-style: italic;
+  font-size: clamp(17px, 2.5vw, 21px);
+  color: var(--wine);
+  margin: 0;
+}
+
+.rec-invite-date sup {
+  font-size: 0.62em;
+}
+
+.rec-invite-venue {
+  font-family: var(--font-caps);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin: 2px 0 12px;
+}
+
+.rec-invite-btn {
+  display: inline-block;
+  padding: 10px 26px;
+  border: 1px solid rgba(184, 144, 79, 0.55);
+  background: var(--wine);
+  color: #fffaf3;
+  font-family: var(--font-caps);
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(80, 30, 40, 0.14);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  position: relative;
+  z-index: 1;
+}
+
+.rec-invite-btn:hover {
+  background: var(--wine-deep);
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.rec-invite-note {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 14.5px;
+  color: #8c7870;
+  margin: 18px 0 0;
 }
