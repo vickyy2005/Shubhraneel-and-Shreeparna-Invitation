@@ -285,22 +285,6 @@ sup {
   text-align: center;
   color: var(--wine);
 }
-/* Soft feathered ivory glow behind hero text so it reads clearly against the pastel sky */
-.hero-content::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  left: 4cqw;
-  right: 4cqw;
-  top: -8cqw;
-  bottom: -8cqw;
-  pointer-events: none;
-  background: radial-gradient(ellipse 68% 60% at 50% 50%,
-    rgba(255, 250, 243, 0.84) 0%,
-    rgba(255, 250, 243, 0.56) 45%,
-    rgba(255, 250, 243, 0.18) 68%,
-    rgba(255, 250, 243, 0) 84%);
-}
 
 .hero-eyebrow {
   font-family: var(--font-caps);
