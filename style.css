@@ -703,6 +703,15 @@ sup {
     0 0 10px rgba(255, 238, 210, 0.55);
   animation: beginPulse 2400ms ease-in-out infinite;
 }
+.scratch-hint-img {
+  display: block;
+  flex-shrink: 0;
+  max-width: 92%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
 
 .scratch-glow {
   position: absolute;

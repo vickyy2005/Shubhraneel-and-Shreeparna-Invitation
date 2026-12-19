@@ -314,17 +314,77 @@ function renderHeroLineAsImg(el, opts) {
   drawTrackedCanvasText(ctx, text, cx, cy, tracking);
 
   const img = document.createElement('img');
-  img.className = 'hero-text-img';
+  img.className = opts.imgClass || 'hero-text-img';
   img.src = canvas.toDataURL('image/png');
   img.alt = rawText;
   img.draggable = false;
   img.style.width = cssW + 'px';
-  img.style.height = cssH + 'px';
-  img.style.marginTop = -padY + 'px';
-  img.style.marginBottom = -padY + 'px';
+  if (!opts.flexFit) {
+    img.style.height = cssH + 'px';
+    img.style.marginTop = -padY + 'px';
+    img.style.marginBottom = -padY + 'px';
+  }
 
   el.textContent = '';
   el.appendChild(img);
+}
+
+function renderScratchTypographyImages() {
+  const sec = document.getElementById('scratchSection');
+  if (!sec) return;
+
+  const eyebrow = sec.querySelector('.sh-eyebrow');
+  renderHeroLineAsImg(eyebrow, {
+    fontFamily: '"Great Vibes", "Pinyon Script", cursive',
+    fontWeight: '400',
+    lineHeight: 1.05,
+    padXEm: 0.45,
+    padYEm: 0.4,
+    color: '#7e1c40',
+    shadows: [
+      { blur: 14, color: 'rgba(255, 250, 243, 0.90)' },
+      { blur: 3, color: 'rgba(255, 250, 243, 0.95)' }
+    ]
+  });
+
+  const labels = sec.querySelectorAll('.sc-label');
+  for (let i = 0; i < labels.length; i++) {
+    renderHeroLineAsImg(labels[i], {
+      fontFamily: '"Cinzel", "Times New Roman", serif',
+      fontWeight: '600',
+      uppercase: true,
+      letterSpacingEm: 0.28,
+      lineHeight: 1.2,
+      padXEm: 0.4,
+      padYEm: 0.35,
+      color: '#6e1a2e',
+      shadows: [
+        { blur: 10, color: 'rgba(255, 250, 243, 0.95)' },
+        { blur: 2, color: 'rgba(255, 250, 243, 0.95)' }
+      ]
+    });
+  }
+
+  const hints = sec.querySelectorAll('.scratch-hint');
+  for (let i = 0; i < hints.length; i++) {
+    if (hints[i].closest('.scratch-aperture.is-revealed')) continue;
+    renderHeroLineAsImg(hints[i], {
+      imgClass: 'scratch-hint-img',
+      flexFit: true,
+      fontFamily: '"Cinzel", "Times New Roman", serif',
+      fontWeight: '700',
+      uppercase: true,
+      letterSpacingEm: 0.2,
+      lineHeight: 1.2,
+      padXEm: 0.3,
+      padYEm: 0.35,
+      color: '#4c0f1f',
+      shadows: [
+        { blur: 10, color: 'rgba(255, 240, 214, 0.88)' },
+        { blur: 2, color: 'rgba(255, 244, 224, 0.95)' }
+      ]
+    });
+  }
 }
 
 function renderHeroTypographyImages() {
@@ -415,6 +475,7 @@ function initHero() {
   const runRender = () => {
     const loads = [];
     if (document.fonts && document.fonts.load) {
+      loads.push(document.fonts.load('600 16px "Cinzel"').catch(() => {}));
       loads.push(document.fonts.load('700 16px "Cinzel"').catch(() => {}));
       loads.push(document.fonts.load('400 48px "Great Vibes"').catch(() => {}));
       loads.push(document.fonts.load('italic 600 32px "Cormorant Garamond"').catch(() => {}));
@@ -422,6 +483,7 @@ function initHero() {
     const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
     Promise.all([ready].concat(loads)).then(() => {
       renderHeroTypographyImages();
+      renderScratchTypographyImages();
     });
   };
 
@@ -436,6 +498,7 @@ function initHero() {
       if (w && Math.abs(w - lastHeroW) > 6) {
         lastHeroW = w;
         renderHeroTypographyImages();
+        renderScratchTypographyImages();
       }
     }, 150);
   });
