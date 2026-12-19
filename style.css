@@ -285,6 +285,16 @@ sup {
   text-align: center;
   color: var(--wine);
 }
+.hero-text-img {
+  display: block;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
 
 .hero-eyebrow {
   font-family: var(--font-caps);

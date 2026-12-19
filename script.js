@@ -223,12 +223,222 @@ function revealHero() {
   window.setTimeout(() => hero.classList.add('is-cue'), CFG.reducedMotion ? 0 : CUE_AFTER_MS);
 }
 
+function drawTrackedCanvasText(ctx, text, x, y, tracking) {
+  if (!tracking) {
+    ctx.fillText(text, x, y);
+    return;
+  }
+  const chars = Array.from(text);
+  let totalW = 0;
+  const widths = chars.map((ch) => {
+    const w = ctx.measureText(ch).width;
+    totalW += w;
+    return w;
+  });
+  totalW += tracking * Math.max(0, chars.length - 1);
+  let cx = x - totalW / 2;
+  const prevAlign = ctx.textAlign;
+  ctx.textAlign = 'left';
+  for (let i = 0; i < chars.length; i++) {
+    ctx.fillText(chars[i], cx, y);
+    cx += widths[i] + tracking;
+  }
+  ctx.textAlign = prevAlign;
+}
+
+function measureTrackedWidth(ctx, text, tracking) {
+  if (!tracking) return ctx.measureText(text).width;
+  const chars = Array.from(text);
+  let w = 0;
+  for (let i = 0; i < chars.length; i++) w += ctx.measureText(chars[i]).width;
+  return w + tracking * Math.max(0, chars.length - 1);
+}
+
+function renderHeroLineAsImg(el, opts) {
+  if (!el) return;
+  const rawText = el.dataset.rawText || el.textContent.trim();
+  if (!rawText) return;
+  el.dataset.rawText = rawText;
+
+  const cs = getComputedStyle(el);
+  const fontSize = parseFloat(cs.fontSize);
+  if (!fontSize || fontSize <= 0) return;
+
+  const text = opts.uppercase ? rawText.toUpperCase() : rawText;
+  const tracking = opts.letterSpacingEm ? opts.letterSpacingEm * fontSize : 0;
+  const fontSpec = `${opts.fontStyle || 'normal'} ${opts.fontWeight || '400'} ${fontSize}px ${opts.fontFamily}`;
+
+  const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 3), 4);
+  const probe = document.createElement('canvas').getContext('2d');
+  if (!probe) return;
+  probe.font = fontSpec;
+
+  const textW = measureTrackedWidth(probe, text, tracking);
+  const padX = Math.ceil(fontSize * (opts.padXEm || 0.35));
+  const padY = Math.ceil(fontSize * (opts.padYEm || 0.35));
+  const boxH = Math.ceil(fontSize * (opts.lineHeight || 1.15));
+  const cssW = Math.ceil(textW + padX * 2);
+  const cssH = Math.ceil(boxH + padY * 2);
+
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(cssW * dpr));
+  canvas.height = Math.max(1, Math.round(cssH * dpr));
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  ctx.scale(dpr, dpr);
+  ctx.font = fontSpec;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = opts.color;
+
+  const cx = cssW / 2;
+  const cy = cssH / 2;
+
+  // Soft ivory halo baked directly into the PNG so forced dark mode cannot invert it
+  const shadows = opts.shadows || [
+    { blur: 10, color: 'rgba(255, 250, 243, 0.90)' },
+    { blur: 3, color: 'rgba(255, 250, 243, 0.96)' }
+  ];
+  for (let i = 0; i < shadows.length; i++) {
+    ctx.save();
+    ctx.shadowColor = shadows[i].color;
+    ctx.shadowBlur = shadows[i].blur;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+    drawTrackedCanvasText(ctx, text, cx, cy, tracking);
+    ctx.restore();
+  }
+  ctx.shadowColor = 'transparent';
+  ctx.shadowBlur = 0;
+  drawTrackedCanvasText(ctx, text, cx, cy, tracking);
+
+  const img = document.createElement('img');
+  img.className = 'hero-text-img';
+  img.src = canvas.toDataURL('image/png');
+  img.alt = rawText;
+  img.draggable = false;
+  img.style.width = cssW + 'px';
+  img.style.height = cssH + 'px';
+  img.style.marginTop = -padY + 'px';
+  img.style.marginBottom = -padY + 'px';
+
+  el.textContent = '';
+  el.appendChild(img);
+}
+
+function renderHeroTypographyImages() {
+  const hero = document.getElementById('hero');
+  if (!hero) return;
+  const eyebrow = hero.querySelector('.hero-eyebrow');
+  const groom = hero.querySelector('.hn-line--groom');
+  const amp = hero.querySelector('.hn-amp');
+  const bride = hero.querySelector('.hn-line--bride');
+  const place = hero.querySelector('.hero-place');
+
+  renderHeroLineAsImg(eyebrow, {
+    fontFamily: '"Cinzel", "Times New Roman", serif',
+    fontWeight: '700',
+    uppercase: true,
+    letterSpacingEm: 0.3,
+    lineHeight: 1.2,
+    padXEm: 0.4,
+    padYEm: 0.4,
+    color: '#4c0f1f',
+    shadows: [
+      { blur: 8, color: 'rgba(255, 250, 243, 0.98)' },
+      { blur: 2, color: 'rgba(255, 250, 243, 0.95)' }
+    ]
+  });
+
+  const nameShadows = [
+    { blur: 22, color: 'rgba(255, 250, 243, 0.85)' },
+    { blur: 10, color: 'rgba(255, 250, 243, 0.92)' },
+    { blur: 2, color: 'rgba(255, 250, 243, 0.96)' }
+  ];
+
+  renderHeroLineAsImg(groom, {
+    fontFamily: '"Great Vibes", "Pinyon Script", cursive',
+    fontWeight: '400',
+    lineHeight: 1.08,
+    padXEm: 0.55,
+    padYEm: 0.45,
+    color: '#7e1c40',
+    shadows: nameShadows
+  });
+
+  renderHeroLineAsImg(amp, {
+    fontFamily: '"Cormorant Garamond", Georgia, serif',
+    fontStyle: 'italic',
+    fontWeight: '600',
+    lineHeight: 1.0,
+    padXEm: 0.4,
+    padYEm: 0.35,
+    color: '#8a6431',
+    shadows: nameShadows
+  });
+
+  renderHeroLineAsImg(bride, {
+    fontFamily: '"Great Vibes", "Pinyon Script", cursive',
+    fontWeight: '400',
+    lineHeight: 1.08,
+    padXEm: 0.55,
+    padYEm: 0.45,
+    color: '#7e1c40',
+    shadows: nameShadows
+  });
+
+  renderHeroLineAsImg(place, {
+    fontFamily: '"Cinzel", "Times New Roman", serif',
+    fontWeight: '700',
+    uppercase: true,
+    letterSpacingEm: 0.28,
+    lineHeight: 1.2,
+    padXEm: 0.4,
+    padYEm: 0.4,
+    color: '#4c0f1f',
+    shadows: [
+      { blur: 8, color: 'rgba(255, 250, 243, 0.98)' },
+      { blur: 2, color: 'rgba(255, 250, 243, 0.95)' }
+    ]
+  });
+}
+
 function initHero() {
   const film = document.getElementById('heroBg');
-  if (!film) return;
-  film.muted = true;
-  film.playsInline = true;
-  film.loop = true;
+  if (film) {
+    film.muted = true;
+    film.playsInline = true;
+    film.loop = true;
+  }
+
+  const runRender = () => {
+    const loads = [];
+    if (document.fonts && document.fonts.load) {
+      loads.push(document.fonts.load('700 16px "Cinzel"').catch(() => {}));
+      loads.push(document.fonts.load('400 48px "Great Vibes"').catch(() => {}));
+      loads.push(document.fonts.load('italic 600 32px "Cormorant Garamond"').catch(() => {}));
+    }
+    const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    Promise.all([ready].concat(loads)).then(() => {
+      renderHeroTypographyImages();
+    });
+  };
+
+  runRender();
+  let lastHeroW = 0;
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      const hero = document.getElementById('hero');
+      const w = hero ? hero.clientWidth : 0;
+      if (w && Math.abs(w - lastHeroW) > 6) {
+        lastHeroW = w;
+        renderHeroTypographyImages();
+      }
+    }, 150);
+  });
 }
 
 
@@ -881,7 +1091,7 @@ function splitChars(el) {
    letter by letter are cut up here, before any section is revealed. */
 function initText() {
   document.documentElement.classList.add('tx');
-  const lines = document.querySelectorAll('.hero-eyebrow, .sh-cta');
+  const lines = document.querySelectorAll('.sh-cta');
   for (let i = 0; i < lines.length; i++) splitChars(lines[i]);
 }
 
